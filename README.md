@@ -1,5 +1,7 @@
 # VNyan Weight Studio: Bone Weight Painter for VTuber Avatars
 
+![Weight Studio](docs/weight-studio.png)
+
 A runtime **bone weight editor** for [VNyan](https://suvidriel.itch.io/vnyan). Paint,
 smooth, mirror and rebalance skin weights directly on a loaded avatar, with an
 **unlimited** number of bone influences per vertex, then export to **VRM 0.x**,
