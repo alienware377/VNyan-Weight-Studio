@@ -24,7 +24,7 @@ namespace VNyanWeightStudioReader
     /// </summary>
     public class WeightStudioReaderPlugin : MonoBehaviour, VNyanInterface.IButtonClickedHandler
     {
-        public const string VERSION = "v1.1.1";
+        public const string VERSION = "v1.2.0";
         // GitHub repo the update check reads (shared with Weight Studio; the check stays quiet while there are no releases)
         public const string REPO = "alienware377/VNyan-Weight-Studio";
 

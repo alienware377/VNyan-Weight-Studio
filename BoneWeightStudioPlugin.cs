@@ -26,7 +26,7 @@ namespace VNyanWeightStudio
     /// </summary>
     public partial class BoneWeightStudioPlugin : MonoBehaviour, VNyanInterface.IButtonClickedHandler
     {
-        public const string VERSION = "v1.1.1";
+        public const string VERSION = "v1.2.0";
         // GitHub repo the update check reads (the check stays quiet while there are no releases)
         public const string REPO = "alienware377/VNyan-Weight-Studio";
 
@@ -103,9 +103,18 @@ namespace VNyanWeightStudio
                 window.SetActive(false);
                 WireUI();
                 SetStatus("Load an avatar, pick a mesh + bone, enable Paint.");
-                // update badge sits straight left of the X (x 304..416 of 460); the centred
-                // "Weight Studio" title glyphs end near x 280, so nothing has to move
-                PluginChrome.CheckForUpdate(this, window.GetComponent<RectTransform>(), REPO, VERSION, "[WeightStudio] ", uiFont, 0f);
+                // update badge sits straight left of the X. The centred "Weight Studio" title
+                // would run under the wider badge texts, so the title rect ends 6 px left of the
+                // badge and stays centred in what is left.
+                RectTransform winRt = window.GetComponent<RectTransform>();
+                PluginChrome.CheckForUpdate(this, winRt, REPO, VERSION, "[WeightStudio] ", uiFont, 0f, badge =>
+                {
+                    Text title = Find<Text>("Title");
+                    if (title == null) return;
+                    RectTransform tr = title.rectTransform;
+                    float badgeLeft = winRt.rect.width + badge.anchoredPosition.x - badge.sizeDelta.x;
+                    tr.sizeDelta = new Vector2(Mathf.Max(60f, badgeLeft - 6f - tr.anchoredPosition.x), tr.sizeDelta.y);
+                });
             }
 
             ColEdInit();

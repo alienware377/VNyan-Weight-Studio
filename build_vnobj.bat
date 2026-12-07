@@ -54,14 +54,19 @@ if not defined CSC for %%U in ("%UNITY%") do (
 )
 if not defined CSC ( echo ERROR: No C# compiler found in your Unity editors. & goto :fail )
 
+REM --- standard library: the .NET Standard 2.1 reference assembly that ships with Unity, plus its
+REM shims that forward mscorlib / System / System.Core to it. The DLL then references netstandard 2.1.0.0
+REM (the version of VNyan_Data\Managed\netstandard.dll) instead of mscorlib 4.0. ---
+set "NSDIR="
+for %%U in ("%UNITY%") do set "NSDIR=%%~dpUData\NetStandard"
+if not exist "%NSDIR%\ref\2.1.0\netstandard.dll" ( echo ERROR: the .NET Standard 2.1 reference files are missing at "%NSDIR%". & goto :fail )
+set STDREFS=-reference:"%NSDIR%\ref\2.1.0\netstandard.dll" -reference:"%NSDIR%\compat\2.1.0\shims\netfx\mscorlib.dll" -reference:"%NSDIR%\compat\2.1.0\shims\netfx\System.dll" -reference:"%NSDIR%\compat\2.1.0\shims\netfx\System.Core.dll"
+
 echo [1/3] Compiling VNyanWeightStudio.dll ...
 if not exist "%PLUGINS%" mkdir "%PLUGINS%"
 if exist "%DLL%" del /q "%DLL%"
 "!CSC!" !CSCDLL! -target:library -nostdlib+ -noconfig -optimize+ -out:"%DLL%" ^
- -reference:"%MGD%\mscorlib.dll" ^
- -reference:"%MGD%\netstandard.dll" ^
- -reference:"%MGD%\System.dll" ^
- -reference:"%MGD%\System.Core.dll" ^
+ !STDREFS! ^
  -reference:"%MGD%\UnityEngine.dll" ^
  -reference:"%MGD%\UnityEngine.CoreModule.dll" ^
  -reference:"%MGD%\UnityEngine.AnimationModule.dll" ^
